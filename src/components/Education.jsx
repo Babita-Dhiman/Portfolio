@@ -37,23 +37,23 @@ export default function Education() {
 
         {/* Right: timeline */}
         <div className="relative">
-          {/* vertical line */}
+          {/* continuous vertical glowing line */}
           <div
-            className="absolute left-[5px] top-2 bottom-2 w-px bg-gradient-to-b from-amber-400/60 via-amber-400/30 to-amber-400/10"
+            className="absolute left-[7px] top-3 bottom-3 w-[2px] rounded-full bg-gradient-to-b from-amber-400 via-amber-400/70 to-amber-400/20 shadow-[0_0_10px_rgba(245,158,11,0.45)]"
             aria-hidden="true"
           />
 
           <div className="space-y-10">
             {items.map(({ years, title, subtitle, description }, i) => (
               <Reveal key={title} delay={i * 100}>
-                <div className="relative flex gap-5 pl-1">
-                  {/* dot */}
+                <div className="relative flex gap-5">
+                  {/* solid filled glowing amber dot */}
                   <span
-                    className="relative z-10 mt-1.5 grid h-3 w-3 shrink-0 place-items-center rounded-full border-2 border-amber-400 bg-zinc-950 shadow-[0_0_12px_rgba(245,158,11,0.5)]"
+                    className="relative z-10 mt-1.5 h-4 w-4 shrink-0 rounded-full bg-amber-400 shadow-[0_0_14px_rgba(245,158,11,0.85),0_0_28px_rgba(245,158,11,0.35)] ring-4 ring-amber-400/20"
                     aria-hidden="true"
                   />
 
-                  <div className="min-w-0">
+                  <div className="min-w-0 pb-1">
                     <p className="text-sm font-medium text-amber-400">{years}</p>
                     <h3 className="mt-1.5 text-lg font-bold text-white sm:text-xl">{title}</h3>
                     <p className="mt-1 text-sm text-zinc-400">{subtitle}</p>
