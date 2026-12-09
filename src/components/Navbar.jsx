@@ -8,7 +8,7 @@ const links = [
   ["Skills", "#skills"],
   ["Experience", "#experience"],
   ["Projects", "#projects"],
-  ["Services", "#services"],
+  ["Education", "#education"],
 ];
 const ids = links.map(([, href]) => href.slice(1));
 
