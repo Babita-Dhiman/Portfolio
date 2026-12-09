@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Code2,
   Layers,
@@ -21,20 +22,23 @@ import SectionHeading from "./SectionHeading";
 
 const groups = [
   {
+    id: "frontend",
     title: "Frontend",
-    description: "Crafting responsive and interactive user interfaces.",
+    description: "Crafting responsive and interactive web experiences using modern frontend technologies.",
     icon: Code2,
     items: [
-      { name: "HTML5", icon: FileCode2, color: "text-orange-400" },
-      { name: "CSS3", icon: Braces, color: "text-blue-400" },
-      { name: "JavaScript", icon: Code2, color: "text-yellow-400" },
-      { name: "Tailwind CSS", icon: Wind, color: "text-cyan-400" },
+      { name: "HTML", icon: FileCode2, color: "text-orange-400" },
+      { name: "CSS", icon: Braces, color: "text-blue-400" },
       { name: "Bootstrap", icon: Box, color: "text-violet-400" },
+      { name: "Tailwind CSS", icon: Wind, color: "text-cyan-400" },
+      { name: "JavaScript", icon: Code2, color: "text-yellow-400" },
+      { name: "React", icon: Code2, color: "text-sky-400" },
     ],
   },
   {
+    id: "cms",
     title: "CMS & UI",
-    description: "Building flexible and customizable experiences.",
+    description: "Building flexible layouts and polished interfaces with popular CMS and design tools.",
     icon: Layers,
     items: [
       { name: "WordPress", icon: Globe, color: "text-blue-300" },
@@ -48,8 +52,9 @@ const groups = [
     ],
   },
   {
+    id: "workflow",
     title: "Workflow",
-    description: "Improving development workflow and productivity.",
+    description: "Tools that keep development organized, versioned and efficient.",
     icon: Settings2,
     items: [
       { name: "Git", icon: GitBranch, color: "text-orange-400" },
@@ -61,9 +66,12 @@ const groups = [
 ];
 
 export default function Skills() {
+  const [active, setActive] = useState("frontend");
+  const current = groups.find((g) => g.id === active) || groups[0];
+  const Icon = current.icon;
+
   return (
     <section id="skills" className="relative overflow-hidden border-y border-white/5 bg-white/[.015] py-24">
-      {/* ambient glow */}
       <div
         className="pointer-events-none absolute -left-24 top-1/3 h-[380px] w-[380px] rounded-full bg-amber-500/8 blur-3xl"
         aria-hidden="true"
@@ -78,34 +86,68 @@ export default function Skills() {
           </SectionHeading>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {groups.map(({ title, description, icon: Icon, items }, i) => (
-            <Reveal key={title} delay={i * 90} className="h-full">
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-amber-400/20 bg-zinc-950/80 p-6 transition duration-300 hover:-translate-y-1 hover:border-amber-400/50 hover:shadow-[0_0_40px_-12px_rgba(245,158,11,0.3)]">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-400 shadow-[0_0_20px_-4px_rgba(245,158,11,0.4)]">
-                    <Icon size={22} strokeWidth={1.75} />
-                  </span>
-                </div>
+        {/* Tabs */}
+        <Reveal delay={80}>
+          <div
+            className="mt-10 flex flex-wrap gap-1 border-b border-white/10"
+            role="tablist"
+            aria-label="Skill categories"
+          >
+            {groups.map(({ id, title, icon: TabIcon }) => {
+              const isActive = active === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActive(id)}
+                  className={`relative inline-flex items-center gap-2 px-4 py-3 text-sm font-medium transition ${
+                    isActive ? "text-amber-400" : "text-zinc-500 hover:text-zinc-300"
+                  }`}
+                >
+                  <TabIcon size={16} strokeWidth={2} />
+                  {title}
+                  {isActive && (
+                    <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.6)]" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
 
-                <h3 className="mt-5 text-xl font-bold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-zinc-400">{description}</p>
+        {/* Active panel card */}
+        <Reveal delay={120} key={current.id}>
+          <div
+            role="tabpanel"
+            className="glass mt-8 flex flex-col gap-6 rounded-3xl border border-amber-400/15 p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8"
+          >
+            <div className="flex shrink-0 items-start gap-4 sm:max-w-xs sm:flex-col sm:items-start">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-400 shadow-[0_0_24px_-4px_rgba(245,158,11,0.45)]">
+                <Icon size={26} strokeWidth={1.75} />
+              </span>
+              <div>
+                <h3 className="text-xl font-bold text-white">{current.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-zinc-400">{current.description}</p>
+              </div>
+            </div>
 
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {items.map(({ name, icon: ItemIcon, color }) => (
-                    <span
-                      key={name}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/8 bg-white/[.04] px-3 py-1.5 text-xs font-medium text-zinc-300 transition group-hover:border-amber-400/20"
-                    >
-                      <ItemIcon size={13} className={color} strokeWidth={2} />
-                      {name}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+            <div className="min-w-0 flex-1">
+              <ul className="flex flex-wrap gap-2.5">
+                {current.items.map(({ name, icon: ItemIcon, color }) => (
+                  <li
+                    key={name}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.04] px-3.5 py-2 text-sm font-medium text-zinc-200 transition hover:border-amber-400/30"
+                  >
+                    <ItemIcon size={15} className={color} strokeWidth={2} />
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
