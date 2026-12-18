@@ -6,33 +6,32 @@ export default function Hero() {
   const text = useTypewriter(site.roles);
 
   return (
-    <section id="home" className="grid-bg relative flex min-h-screen items-center overflow-hidden pt-24">
+    <section id="home" className="grid-bg relative flex min-h-[100svh] items-center overflow-x-clip overflow-y-hidden pt-20 sm:pt-24">
       <div className="aurora" aria-hidden="true" />
-      {/* soft secondary glow bottom-left */}
       <div
         className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl"
         aria-hidden="true"
       />
 
-      <div className="container-width relative grid items-center gap-12 py-16 lg:grid-cols-[1.15fr_.85fr] lg:gap-10 lg:py-20">
+      <div className="container-width relative grid items-center gap-10 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1.15fr_.85fr] lg:gap-10 lg:py-20">
         {/* Left content */}
-        <div>
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[.18em] text-amber-300">
-            <span className="relative flex h-2 w-2">
+        <div className="min-w-0">
+          <p className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.14em] text-amber-300 sm:mb-5 sm:px-3.5 sm:text-xs sm:tracking-[.18em]">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400/60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />
             </span>
-            Available for frontend projects
+            <span className="truncate">Available for frontend projects</span>
           </p>
 
-          <h1 className="max-w-3xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
+          <h1 className="max-w-3xl text-[2rem] font-black leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
             Building clean,
             <br />
             modern web{" "}
             <span className="text-amber-400">experiences.</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-8 text-zinc-400 sm:text-lg">
+          <p className="mt-5 max-w-xl text-[15px] leading-7 text-zinc-400 sm:mt-6 sm:text-base sm:leading-8 sm:text-lg">
             I'm a{" "}
             <span className="font-semibold text-white">{text}</span>
             <span className="ml-1 animate-pulse text-amber-400" aria-hidden="true">
@@ -41,22 +40,22 @@ export default function Hero() {
             focused on responsive interfaces and polished UI.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-3 text-sm font-semibold text-black transition hover:bg-amber-300 sm:text-base"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 px-5 py-3 text-sm font-semibold text-black transition hover:bg-amber-300 sm:text-base"
             >
               View Projects <ArrowUpRight size={17} />
             </a>
             <a
               href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold transition hover:border-white/30 hover:bg-white/[.04] sm:text-base"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold transition hover:border-white/30 hover:bg-white/[.04] sm:text-base"
             >
               Let's Work Together
             </a>
           </div>
 
-          <div className="mt-7 flex gap-4 text-zinc-500">
+          <div className="mt-6 flex gap-4 text-zinc-500 sm:mt-7">
             <a href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="transition hover:text-white">
               <Github />
             </a>
@@ -67,23 +66,20 @@ export default function Hero() {
         </div>
 
         {/* Right: code window */}
-        <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
-          {/* floating JS badge */}
-          <div className="absolute -right-2 -top-3 z-10 inline-flex items-center gap-1.5 rounded-lg border border-amber-400/30 bg-zinc-950 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 shadow-lg shadow-amber-500/10 sm:-right-4 sm:-top-4">
+        <div className="relative mx-auto w-full max-w-md px-1 sm:px-0 lg:mx-0 lg:max-w-none">
+          <div className="absolute -right-1 -top-2 z-10 inline-flex items-center gap-1.5 rounded-lg border border-amber-400/30 bg-zinc-950 px-2 py-1 text-[10px] font-semibold text-amber-300 shadow-lg shadow-amber-500/10 sm:-right-4 sm:-top-4 sm:px-2.5 sm:py-1.5 sm:text-[11px]">
             <span className="grid h-4 w-4 place-items-center rounded bg-amber-400/20 text-[9px] text-amber-400">JS</span>
             JavaScript
           </div>
-          {/* floating code icon */}
-          <div className="absolute -bottom-3 -right-2 z-10 grid h-10 w-10 place-items-center rounded-xl border border-amber-400/25 bg-zinc-950 text-amber-400 shadow-lg shadow-amber-500/10 sm:-bottom-4 sm:-right-4">
-            <Code2 size={18} />
+          <div className="absolute -bottom-2 -right-1 z-10 grid h-9 w-9 place-items-center rounded-xl border border-amber-400/25 bg-zinc-950 text-amber-400 shadow-lg shadow-amber-500/10 sm:-bottom-4 sm:-right-4 sm:h-10 sm:w-10">
+            <Code2 size={16} className="sm:hidden" />
+            <Code2 size={18} className="hidden sm:block" />
           </div>
 
-          {/* glow ring */}
           <div className="absolute -inset-1 rounded-[1.35rem] bg-gradient-to-br from-amber-400/40 via-amber-500/10 to-transparent opacity-80 blur-[1px]" aria-hidden="true" />
 
           <div className="relative overflow-hidden rounded-2xl border border-amber-400/25 bg-[#0c0c0e] shadow-2xl shadow-amber-500/10">
-            {/* title bar */}
-            <div className="flex items-center gap-2 border-b border-white/8 bg-white/[.03] px-4 py-3">
+            <div className="flex items-center gap-2 border-b border-white/8 bg-white/[.03] px-3 py-2.5 sm:px-4 sm:py-3">
               <span className="flex gap-1.5" aria-hidden="true">
                 <span className="h-2.5 w-2.5 rounded-full bg-red-400/90" />
                 <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/90" />
@@ -92,8 +88,7 @@ export default function Hero() {
               <span className="ml-2 truncate text-[11px] text-zinc-500">developer.js</span>
             </div>
 
-            {/* code body with line numbers */}
-            <div className="overflow-x-auto p-4 font-mono text-[12px] leading-6 sm:text-[13px] sm:leading-7">
+            <div className="overflow-x-auto p-3 font-mono text-[11px] leading-5 sm:p-4 sm:text-[13px] sm:leading-7">
               <CodeLine n={1}>
                 <Kw>const</Kw> <Var>developer</Var> <Op>=</Op> {"{"}
               </CodeLine>
@@ -148,7 +143,7 @@ export default function Hero() {
 
       <a
         href="#about"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-sm text-zinc-500 transition hover:text-zinc-300 lg:flex"
+        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-sm text-zinc-500 transition hover:text-zinc-300 lg:flex"
       >
         <ArrowDown size={16} className="animate-bounce" /> Scroll to explore
       </a>
@@ -158,8 +153,8 @@ export default function Hero() {
 
 function CodeLine({ n, children }) {
   return (
-    <div className="flex gap-3 whitespace-pre">
-      <span className="w-5 shrink-0 select-none text-right text-zinc-600">{n}</span>
+    <div className="flex gap-2 whitespace-pre sm:gap-3">
+      <span className="w-4 shrink-0 select-none text-right text-zinc-600 sm:w-5">{n}</span>
       <span className="min-w-0 text-zinc-300">{children}</span>
     </div>
   );
