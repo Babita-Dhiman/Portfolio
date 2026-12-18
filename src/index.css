@@ -18,6 +18,7 @@ body {
   color: #f5f5f5;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 ::selection {
@@ -32,8 +33,14 @@ body {
 }
 
 .container-width {
-  width: min(1120px, calc(100% - 40px));
+  width: min(1120px, calc(100% - 32px));
   margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .container-width {
+    width: min(1120px, calc(100% - 40px));
+  }
 }
 
 .glass {
@@ -61,8 +68,8 @@ body {
 .aurora {
   position: absolute;
   inset: -20% -10% auto auto;
-  width: 640px;
-  height: 640px;
+  width: min(640px, 120vw);
+  height: min(640px, 120vw);
   background: radial-gradient(circle, rgba(245, 158, 11, 0.16), transparent 65%);
   filter: blur(40px);
   pointer-events: none;
@@ -84,6 +91,15 @@ body {
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* hide horizontal scrollbar on skill tabs */
+.tabs-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.tabs-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
