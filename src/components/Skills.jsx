@@ -71,7 +71,7 @@ export default function Skills() {
   const Icon = current.icon;
 
   return (
-    <section id="skills" className="relative overflow-hidden border-y border-white/5 bg-white/[.015] py-24">
+    <section id="skills" className="relative overflow-hidden border-y border-white/5 bg-white/[.015] py-16 sm:py-24">
       <div
         className="pointer-events-none absolute -left-24 top-1/3 h-[380px] w-[380px] rounded-full bg-amber-500/8 blur-3xl"
         aria-hidden="true"
@@ -80,40 +80,38 @@ export default function Skills() {
       <div className="container-width relative">
         <Reveal>
           <SectionHeading number="02" label="Skills" title="Tools I use to build.">
-            <p className="mt-3 max-w-xl text-zinc-400">
+            <p className="mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
               Modern tools and technologies to create fast, scalable and beautiful websites.
             </p>
           </SectionHeading>
         </Reveal>
 
-        {/* Tabs */}
+        {/* Tabs — scroll on small screens */}
         <Reveal delay={80}>
-          <div
-            className="mt-10 flex flex-wrap gap-1 border-b border-white/10"
-            role="tablist"
-            aria-label="Skill categories"
-          >
-            {groups.map(({ id, title, icon: TabIcon }) => {
-              const isActive = active === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActive(id)}
-                  className={`relative inline-flex items-center gap-2 px-4 py-3 text-sm font-medium transition ${
-                    isActive ? "text-amber-400" : "text-zinc-500 hover:text-zinc-300"
-                  }`}
-                >
-                  <TabIcon size={16} strokeWidth={2} />
-                  {title}
-                  {isActive && (
-                    <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.6)]" />
-                  )}
-                </button>
-              );
-            })}
+          <div className="mt-8 -mx-1 overflow-x-auto tabs-scroll sm:mt-10 sm:mx-0" role="tablist" aria-label="Skill categories">
+            <div className="flex min-w-max gap-1 border-b border-white/10 px-1 sm:min-w-0 sm:flex-wrap sm:px-0">
+              {groups.map(({ id, title, icon: TabIcon }) => {
+                const isActive = active === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActive(id)}
+                    className={`relative inline-flex shrink-0 items-center gap-2 px-3 py-3 text-sm font-medium transition sm:px-4 ${
+                      isActive ? "text-amber-400" : "text-zinc-500 hover:text-zinc-300"
+                    }`}
+                  >
+                    <TabIcon size={16} strokeWidth={2} />
+                    {title}
+                    {isActive && (
+                      <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.6)]" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
 
@@ -121,26 +119,27 @@ export default function Skills() {
         <Reveal delay={120} key={current.id}>
           <div
             role="tabpanel"
-            className="glass mt-8 flex flex-col gap-6 rounded-3xl border border-amber-400/15 p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8"
+            className="glass mt-6 flex flex-col gap-5 rounded-2xl border border-amber-400/15 p-5 sm:mt-8 sm:gap-6 sm:rounded-3xl sm:p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8"
           >
             <div className="flex shrink-0 items-start gap-4 sm:max-w-xs sm:flex-col sm:items-start">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-400 shadow-[0_0_24px_-4px_rgba(245,158,11,0.45)]">
-                <Icon size={26} strokeWidth={1.75} />
+              <span className="grid h-12 w-12 place-items-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-400 shadow-[0_0_24px_-4px_rgba(245,158,11,0.45)] sm:h-14 sm:w-14">
+                <Icon size={22} strokeWidth={1.75} className="sm:hidden" />
+                <Icon size={26} strokeWidth={1.75} className="hidden sm:block" />
               </span>
               <div>
-                <h3 className="text-xl font-bold text-white">{current.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-zinc-400">{current.description}</p>
+                <h3 className="text-lg font-bold text-white sm:text-xl">{current.title}</h3>
+                <p className="mt-1.5 text-sm leading-6 text-zinc-400 sm:mt-2">{current.description}</p>
               </div>
             </div>
 
             <div className="min-w-0 flex-1">
-              <ul className="flex flex-wrap gap-2.5">
+              <ul className="flex flex-wrap gap-2 sm:gap-2.5">
                 {current.items.map(({ name, icon: ItemIcon, color }) => (
                   <li
                     key={name}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.04] px-3.5 py-2 text-sm font-medium text-zinc-200 transition hover:border-amber-400/30"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[.04] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-amber-400/30 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm"
                   >
-                    <ItemIcon size={15} className={color} strokeWidth={2} />
+                    <ItemIcon size={14} className={color} strokeWidth={2} />
                     {name}
                   </li>
                 ))}
