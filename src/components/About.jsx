@@ -27,26 +27,23 @@ const highlights = [
 
 export default function About() {
   return (
-    <section id="about" className="relative overflow-hidden py-24">
-      {/* ambient glow */}
+    <section id="about" className="relative overflow-hidden py-16 sm:py-24">
       <div
         className="pointer-events-none absolute -right-20 top-1/3 h-[400px] w-[400px] rounded-full bg-amber-500/8 blur-3xl"
         aria-hidden="true"
       />
 
-      <div className="container-width relative grid items-start gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-        {/* Left content */}
+      <div className="container-width relative grid items-start gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <Reveal>
           <SectionHeading number="01" label="About" title="A frontend developer who cares about details.">
-            <p className="mt-5 max-w-md text-base leading-7 text-zinc-400">
+            <p className="mt-4 max-w-md text-sm leading-7 text-zinc-400 sm:mt-5 sm:text-base">
               I build responsive, user-friendly websites and web interfaces with a strong focus on clean UI,
               reusable components and practical user experiences.
             </p>
           </SectionHeading>
         </Reveal>
 
-        {/* Right side */}
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
           <Reveal delay={80}>
             <p className="text-sm leading-7 text-zinc-400 sm:text-base">
               My current toolkit includes{" "}
@@ -57,11 +54,11 @@ export default function About() {
             </p>
           </Reveal>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
             {highlights.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={120 + i * 50}>
-                <div className="flex gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-400">
+                <div className="flex gap-3 sm:gap-4">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-400 sm:h-11 sm:w-11">
                     <Icon size={18} strokeWidth={1.75} />
                   </span>
                   <div>
