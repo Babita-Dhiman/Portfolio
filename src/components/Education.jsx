@@ -5,13 +5,13 @@ const items = [
   {
     years: "2020 – 2023",
     title: "Bachelor of Computer Applications",
-    subtitle: "BCA · University",
+    subtitle: "BCA · HPU University",
     description: "Built a strong foundation in computer applications and web technologies.",
   },
   {
     years: "2023 – 2025",
     title: "Master of Computer Applications",
-    subtitle: "MCA · University",
+    subtitle: "MCA · HPTU University",
     description: "Deepened my knowledge in advanced computer applications.",
   },
 ];
