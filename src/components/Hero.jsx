@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Code2, Heart } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Code2 } from "lucide-react";
 import { site } from "../data/site";
 import useTypewriter from "../hooks/useTypewriter";
 
@@ -52,7 +52,7 @@ export default function Hero() {
               href={`mailto:${site.email}`}
               className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold transition hover:border-white/30 hover:bg-white/[.04] sm:text-base"
             >
-              Let's Work Together <Heart size={15} className="text-amber-400" />
+              Let's Work Together
             </a>
           </div>
 
